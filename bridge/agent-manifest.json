@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "redbridge_gtm_network"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

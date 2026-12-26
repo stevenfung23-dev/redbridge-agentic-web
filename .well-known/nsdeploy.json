@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "redbridge_gtm_network",
+      "front_man": "redbridge_concierge",
+      "aliases": [
+        "redbridge_gtm_network",
+        "redbridge_concierge"
+      ],
+      "url": "redbridge_gtm_network"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

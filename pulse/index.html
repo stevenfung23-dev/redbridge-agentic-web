@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedNote Pulse — RedNote (Xiaohongshu) &amp; Douyin Market Research in 1 Click</title>
+  <meta name="description" content="Chrome Manifest V3 side panel for Xiaohongshu (RedNote) and Douyin market research. Score Breakout engagement, save local Watchlists, and export Excel-clean CSVs or English Executive Briefs in one click." />
+  <meta property="og:title" content="RedNote Pulse — RedNote Research &amp; Briefs in 1 Click" />
+  <meta property="og:description" content="Turn Chinese social discovery feeds on Xiaohongshu and Douyin into scored English market research briefs and UTF-8 CSV spreadsheets—100% local-first." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111315;
+      --bg-elevated: #171A1E;
+      --card: #191D21;
+      --card-hover: #20252C;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ivory: #F4F1EA;
+      --text: #F4F5F6;
+      --muted: #A1A8B0;
+      --faint: #707882;
+      --vermilion: #E5484D;
+      --vermilion-hover: #EE5A5F;
+      --vermilion-soft: rgba(229, 72, 77, 0.14);
+      --vermilion-border: rgba(229, 72, 77, 0.38);
+      --vermilion-text: #FF9497;
+      --emerald: #30A46C;
+      --emerald-soft: rgba(48, 164, 108, 0.14);
+      --emerald-border: rgba(48, 164, 108, 0.36);
+      --emerald-text: #7CE0AE;
+      --amber: #F5A623;
+      --amber-soft: rgba(245, 166, 35, 0.14);
+      --amber-border: rgba(245, 166, 35, 0.36);
+      --amber-text: #FFD07A;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1160px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(640px 420px at 82% 8%, rgba(229, 72, 77, 0.11), transparent 70%),
+        radial-gradient(520px 380px at 10% 18%, rgba(229, 72, 77, 0.06), transparent 72%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--vermilion-text);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 100;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 19, 21, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(229, 72, 77, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--ivory);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.2;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--vermilion);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(229, 72, 77, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--vermilion-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-strong);
+      color: var(--ivory);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #071910;
+      font-weight: 700;
+    }
+
+    .btn-emerald:hover {
+      background: #38B478;
+    }
+
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--vermilion-soft);
+      border: 1px solid var(--vermilion-border);
+      color: var(--vermilion-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.24);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+    }
+
+    .accent-text {
+      color: var(--vermilion);
+    }
+
+    .hero-lead {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.65;
+      max-width: 540px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .proof-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* Interactive Mini Live-Preview Simulator */
+    .simulator-shell {
+      background: #14171B;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .sim-chrome-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #0D0F12;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sim-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sim-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .sim-dots span:nth-child(1) { background: #FF5F56; }
+    .sim-dots span:nth-child(2) { background: #FFBD2E; }
+    .sim-dots span:nth-child(3) { background: #27C93F; }
+
+    .sim-url {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sim-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sim-body {
+      padding: 16px;
+    }
+
+    .sim-feed-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .feed-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--ivory);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--vermilion-soft);
+      border-color: var(--vermilion-border);
+      color: var(--vermilion-text);
+    }
+
+    .sim-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sim-kpi {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .sim-kpi-label {
+      display: block;
+      font-size: 10.5px;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .sim-kpi-val {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .sim-kpi-val.is-vermilion { color: var(--vermilion-text); }
+    .sim-kpi-val.is-amber { color: var(--amber-text); }
+    .sim-kpi-val.is-emerald { color: var(--emerald-text); }
+
+    .sim-tier-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sim-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 256px;
+    }
+
+    .sim-note-card {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .sim-note-card:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .sim-note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sim-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tier-breakout {
+      background: var(--vermilion-soft);
+      border: 1px solid var(--vermilion-border);
+      color: var(--vermilion-text);
+    }
+
+    .tier-rising {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .tier-baseline {
+      background: rgba(161, 168, 176, 0.12);
+      border: 1px solid rgba(161, 168, 176, 0.25);
+      color: var(--muted);
+    }
+
+    .platform-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .save-toggle {
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .save-toggle.is-saved {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .sim-note-cn {
+      margin: 0 0 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.4;
+    }
+
+    .sim-note-en {
+      margin: 0 0 7px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .sim-note-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+
+    .sim-metrics {
+      display: inline-flex;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--emerald-text);
+    }
+
+    .sim-actions-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .brief-drawer {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0E1013;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #D5DBE1;
+      white-space: pre-wrap;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--vermilion-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ivory);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 26px;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .feature-icon.is-vermilion {
+      background: var(--vermilion-soft);
+      border-color: var(--vermilion-border);
+      color: var(--vermilion-text);
+    }
+
+    .feature-icon.is-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .feature-icon.is-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .feature-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: #D2D7DD;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check-dot {
+      color: var(--emerald-text);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Workflow Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--vermilion-soft);
+      border: 1px solid var(--vermilion-border);
+      color: var(--vermilion-text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1120px;
+    }
+
+    .price-card {
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.is-featured {
+      background: linear-gradient(180deg, rgba(229, 72, 77, 0.10) 0%, #191D21 38%);
+      border-color: var(--vermilion-border);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .price-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .price-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .price-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+    }
+
+    .price-period {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .price-tagline {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price-features {
+      margin: 0 0 26px;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #DFE4EA;
+      flex: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .price-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    /* Privacy Callout & FAQ */
+    .privacy-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 28px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      margin-bottom: 36px;
+    }
+
+    .privacy-banner h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: var(--emerald-text);
+    }
+
+    .privacy-banner p {
+      margin: 0;
+      color: #D5E8DF;
+      font-size: 14px;
+      max-width: 680px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    details.faq-item {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    details.faq-item summary {
+      font-weight: 600;
+      color: var(--ivory);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: var(--vermilion-text);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--ivory);
+    }
+
+    .footer-links a:hover {
+      color: var(--vermilion-text);
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: #1B2128;
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .features-grid,
+      .steps-grid,
+      .pricing-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .sim-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sim-actions-footer {
+        grid-template-columns: 1fr;
+      }
+      .sim-live-pill {
+        display: none;
+      }
+      .btn-lg {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="RedNote Pulse Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#141619" />
+          <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#2B3038" stroke-width="2" />
+          <circle cx="32" cy="32" r="22" stroke="#E5484D" stroke-opacity="0.72" stroke-width="2.4" />
+          <circle cx="32" cy="32" r="14" stroke="#F4F1EA" stroke-opacity="0.18" stroke-width="1.5" />
+          <circle cx="45" cy="19" r="5" fill="#E5484D" />
+          <circle cx="45" cy="19" r="2" fill="#F4F1EA" />
+          <path d="M10 34H20L25 21L31 44L37 16L42 36L47 34H54" stroke="#F4F1EA" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>RedNote Pulse</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#live-demo">Live Simulator</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="#pricing">Pro — $29/mo</a>
+        <a class="btn btn-primary btn-sm" data-cta="cws" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Chrome Manifest V3 · Side Panel Extension
+          </div>
+          <h1>RedNote Research &amp; <span class="accent-text">English Briefs</span> in 1 Click.</h1>
+          <p class="hero-lead">
+            Built for global brand strategists, DTC founders, and China-market researchers.
+            Scan visible Xiaohongshu (RedNote) and Douyin feeds directly in a Chrome Side Panel,
+            auto-score <strong>Breakout</strong> vs. <strong>Rising</strong> engagement against the feed median,
+            and export Excel-clean CSVs or executive briefs locally.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" data-cta="cws" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+              Install Free on Chrome Web Store
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#pricing">
+              See Free vs. Pro ($29/mo)
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span>100% Local-First Privacy</span>
+            <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span>Zero Mojibake UTF-8 CSV</span>
+            <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span>Built-In Sample Dataset</span>
+            <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span>Creem.io Global Checkout</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live Preview Simulator -->
+        <aside class="simulator-shell" id="live-demo" aria-label="Interactive RedNote Pulse side panel simulator">
+          <div class="sim-chrome-bar">
+            <div class="sim-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="sim-url" id="sim-url">www.xiaohongshu.com/search_result?keyword=精简护肤</div>
+            <span class="sim-live-pill">Interactive Demo</span>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-feed-row">
+              <div class="feed-pills" role="group" aria-label="Choose sample feed niche">
+                <button type="button" class="pill-btn" data-feed="skincare" aria-pressed="true">Skincare &amp; SPF</button>
+                <button type="button" class="pill-btn" data-feed="pets" aria-pressed="false">Pet &amp; Home</button>
+                <button type="button" class="pill-btn" data-feed="desk" aria-pressed="false">Desk &amp; AI</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-sim-scan">Scan Feed</button>
+            </div>
+
+            <div class="sim-kpis tabular" aria-live="polite">
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">Scanned</span>
+                <span class="sim-kpi-val" id="sim-kpi-scanned">4</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">Breakout</span>
+                <span class="sim-kpi-val is-vermilion" id="sim-kpi-breakout">2</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">Median</span>
+                <span class="sim-kpi-val is-amber" id="sim-kpi-median">13.8k</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">Watchlist</span>
+                <span class="sim-kpi-val is-emerald" id="sim-kpi-watchlist">1</span>
+              </div>
+            </div>
+
+            <div class="sim-tier-row">
+              <div class="feed-pills" role="group" aria-label="Filter simulated posts by engagement tier">
+                <button type="button" class="pill-btn" data-tier="all" aria-pressed="true">All Tiers</button>
+                <button type="button" class="pill-btn" data-tier="breakout" aria-pressed="false">Breakout</button>
+                <button type="button" class="pill-btn" data-tier="rising" aria-pressed="false">Rising</button>
+                <button type="button" class="pill-btn" data-tier="baseline" aria-pressed="false">Baseline</button>
+              </div>
+              <span style="font-size:11.5px;color:var(--faint);" id="sim-status-hint">Median-benchmarked live</span>
+            </div>
+
+            <div class="sim-notes" id="sim-notes-list" aria-live="polite"></div>
+
+            <div class="sim-actions-footer">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-brief" aria-expanded="false">
+                Preview English Brief
+              </button>
+              <button type="button" class="btn btn-emerald btn-sm" id="btn-copy-brief">
+                Copy Markdown Brief
+              </button>
+            </div>
+
+            <pre class="brief-drawer" id="sim-brief-drawer" hidden></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 Core Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Built for Real Cross-Border Workflows</span>
+          <h2>Stop screenshotting Chinese feeds into messy spreadsheets.</h2>
+          <p class="section-desc">
+            Every feature inside RedNote Pulse is engineered for rapid signal extraction, zero broken encoding, and strict local privacy.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon is-vermilion" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>Instant Breakout &amp; Rising Scoring</h3>
+            <p>
+              Extract visible titles, creator handles, likes, saves, hashtags, and direct URLs from Xiaohongshu or Douyin right beside your tab.
+            </p>
+            <ul class="feature-list">
+              <li><span class="check-dot" aria-hidden="true">✓</span>Auto-benchmarks every note against live feed median</li>
+              <li><span class="check-dot" aria-hidden="true">✓</span>Filter by Breakout, Rising, Baseline, or keyword</li>
+              <li><span class="check-dot" aria-hidden="true">✓</span>Bookmark winners into a persistent local Watchlist</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon is-emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Excel-Clean CSV &amp; English Briefs</h3>
+            <p>
+              Export structured research spreadsheets and stakeholder-ready Markdown reports completely offline—zero manual reformatting.
+            </p>
+            <ul class="feature-list">
+              <li><span class="check-dot" aria-hidden="true">✓</span>UTF-8 BOM CSV displays Chinese cleanly in Excel &amp; Sheets</li>
+              <li><span class="check-dot" aria-hidden="true">✓</span>1-click English Executive Brief ready for Slack or Notion</li>
+              <li><span class="check-dot" aria-hidden="true">✓</span>Automatic recurring hashtag cluster leaderboard</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon is-amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Local-First Privacy &amp; Optional AI Hooks</h3>
+            <p>
+              Keep proprietary brand research on your machine. Add AI translation and hook teardowns only when you want them.
+            </p>
+            <ul class="feature-list">
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>All scans &amp; Watchlists stay in <code>chrome.storage.local</code></span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Optional on-device Chrome Built-in AI mode</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Bring-your-own Gemini or OpenAI-compatible API key</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Zero Setup Friction</span>
+          <h2>From raw RedNote search to client memo in 45 seconds.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Open Any RedNote or Douyin Page</h3>
+            <p>Browse a search query, brand profile, or explore feed on <code>xiaohongshu.com</code> or <code>douyin.com</code>—or test instantly with the built-in 18-note sample dataset.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Click “Scan Current Tab”</h3>
+            <p>RedNote Pulse reads visible posts on user click, calculates the feed median, tags Breakout and Rising winners, and lets you bookmark top angles to your Watchlist.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Export CSV or Copy English Brief</h3>
+            <p>Download a clean spreadsheet for Excel or copy a structured Markdown executive brief—plus run an optional AI Hook Deconstructor on selected standout posts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Simple Transparent Pricing</span>
+          <h2>Start free. Upgrade only when you run deep research sprints.</h2>
+          <p class="section-desc">
+            No credit card needed to install. Pro subscriptions are billed securely worldwide via Creem.io (Merchant of Record) and unlock instantly with a license key inside the side panel.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-top">
+              <h3 class="price-name">Free Starter</h3>
+            </div>
+            <div class="price-figure tabular">
+              <span class="price-amount">$0</span>
+              <span class="price-period">/ forever</span>
+            </div>
+            <p class="price-tagline">Everything you need for quick category checks and weekly trend spotting.</p>
+            <ul class="price-features">
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Up to <strong>15 posts per scan</strong> on RedNote &amp; Douyin</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Up to <strong>25 saved Watchlist items</strong> locally</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Automatic Breakout / Rising / Baseline scoring</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Excel-clean UTF-8 BOM CSV export</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>1-click English Executive Brief Markdown copy</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Built-in sample RedNote dataset included</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-lg" data-cta="cws" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+              Add to Chrome — Free
+            </a>
+            <p class="price-note">Chrome Manifest V3 · Works on macOS, Windows &amp; Linux</p>
+          </article>
+
+          <article class="price-card is-featured">
+            <div class="price-top">
+              <h3 class="price-name">RedNote Pulse Pro</h3>
+              <span class="price-pill">Most Popular</span>
+            </div>
+            <div class="price-figure tabular">
+              <span class="price-amount">$29</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="price-tagline">Built for DTC teams, China GTM agencies, e-commerce buyers, and power analysts.</p>
+            <ul class="price-features">
+              <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Unlimited posts per scan</strong> across deep scroll feeds</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Unlimited local Watchlist</strong> archive &amp; tag clusters</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Larger batch <strong>AI Hook Deconstructor</strong> analysis runs</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Full CSV &amp; English Executive Brief export on full datasets</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Instant local license key activation (no account lock-in)</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Cancel anytime in 1 click via Creem.io customer portal</span></li>
+            </ul>
+            <a class="btn btn-primary btn-lg" data-cta="creem" href="https://www.creem.io/product/prod_1Os117GcAc5RbMQzn9coHt" target="_blank" rel="noopener noreferrer">
+              Upgrade to Pro ($29/mo)
+            </a>
+            <p class="price-note">Secure checkout by Creem.io (Merchant of Record · 14-day refund policy)</p>
+          </article>
+
+          <article class="price-card">
+            <div class="price-top">
+              <h3 class="price-name">Agency Team</h3>
+              <span class="price-pill" style="background:rgba(48,164,108,0.2);color:var(--emerald-text);border:1px solid var(--emerald-border);">5 Seats</span>
+            </div>
+            <div class="price-figure tabular">
+              <span class="price-amount">$79</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="price-tagline">For cross-border GTM agencies, multi-brand studios, and global research teams.</p>
+            <ul class="price-features">
+              <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Everything in Pro</strong> for up to 5 analyst seats</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Unlimited RedNote &amp; Douyin feed scans and Watchlists</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Client-ready English Executive Brief &amp; CSV templates</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>BYOK Gemini / OpenAI multi-model hook teardowns</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Instant Creem.io team license keys &amp; VAT invoices</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>Priority email support &amp; 14-day refund guarantee</span></li>
+            </ul>
+            <a class="btn btn-secondary btn-lg" data-cta="creem-agency" href="https://www.creem.io/product/prod_6DI0NOpwIwdRvKLRdTCizM" target="_blank" rel="noopener noreferrer">
+              Start Agency ($79/mo)
+            </a>
+            <p class="price-note">Billed via Creem.io · Questions: stevenfung23@gmail.com</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <h3>Zero Developer Servers. Local-First by Architecture.</h3>
+            <p>
+              RedNote Pulse never sends your browsing history, Watchlist, or scanned notes to our servers.
+              Inspect our exact Chrome Web Store permissions and data handling anytime.
+            </p>
+          </div>
+          <a class="btn btn-emerald" href="./privacy-policy.html">Read Privacy Policy →</a>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Does RedNote Pulse automate scraping or risk my account?</summary>
+            <p>
+              No. RedNote Pulse never runs background bots, headless requests, or automated pagination. It only reads post cards already visible in your open browser tab when you explicitly click <strong>Scan Current Tab</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why do Chinese CSVs break in Excel—and how do you fix it?</summary>
+            <p>
+              Standard UTF-8 CSV exports open as garbled characters (mojibake) in Microsoft Excel on Windows and macOS. RedNote Pulse prepends a UTF-8 BOM and safely escapes quotes, commas, and line breaks so Chinese titles render cleanly on first double-click.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need an AI API key to use RedNote Pulse?</summary>
+            <p>
+              Not at all. Feed scanning, Breakout/Rising scoring, Watchlists, hashtag clustering, Excel CSV exports, and English Executive Brief templates all run 100% offline with zero API keys. AI Hook Deconstruction is strictly optional.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the $29/mo Pro license activation work?</summary>
+            <p>
+              After completing checkout through Creem.io, you receive a license key instantly. Paste it into the <strong>Pro</strong> tab of the Chrome Side Panel to unlock unlimited scans and Watchlists locally. You can cancel anytime via your Creem receipt link.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RedNote Pulse</strong> by <strong>RedBridge Studio (Steven Fung / MTShop)</strong> — Market Research &amp; Brief Exporter · &copy; 2026–2027. Not affiliated with Xiaohongshu (RedNote) or Douyin.
+      </div>
+      <div class="footer-links">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Refunds</a>
+        <a href="mailto:stevenfung23@gmail.com">Support (stevenfung23@gmail.com)</a>
+        <a href="#pricing">Pricing ($0 / $29 / $79)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // SINGLE-PLACE DEPLOYMENT CONFIG — Update URLs before launch
+      // ============================================================
+      var LANDING_CONFIG = {
+        chromeWebStoreUrl: 'https://chromewebstore.google.com',
+        creemCheckoutUrl: 'https://www.creem.io/product/prod_1Os117GcAc5RbMQzn9coHt',
+        creemAgencyCheckoutUrl: 'https://www.creem.io/product/prod_6DI0NOpwIwdRvKLRdTCizM',
+        supportEmail: 'stevenfung23@gmail.com'
+      };
+
+      var SIM_FEEDS = {
+        skincare: {
+          url: 'www.xiaohongshu.com/search_result?keyword=精简护肤',
+          platform: 'RedNote',
+          notes: [
+            {
+              id: 'sk-1',
+              platform: 'RedNote',
+              title: '油敏皮实测30天！不用贵妇面霜也能修护屏障的精简早C晚A公式',
+              en: '30-day oily-sensitive skin test: minimalist AM-C/PM-A barrier repair without luxury creams',
+              author: '@成分控林浅',
+              likes: 68400,
+              saves: 41200,
+              tags: ['#精简护肤', '#屏障修护', '#早C晚A']
+            },
+            {
+              id: 'sk-2',
+              platform: 'RedNote',
+              title: '被欧美博主种草的小众防晒，实测黄皮上脸到底搓不搓泥？',
+              en: 'Viral Western indie SPF test: does it pill or leave a white cast on warm Asian skin?',
+              author: '@上海成分实验室',
+              likes: 42800,
+              saves: 23900,
+              tags: ['#防晒测评', '#小众护肤', '#跨境好物']
+            },
+            {
+              id: 'sk-3',
+              platform: 'RedNote',
+              title: '敏感肌换季湿敷急救：3种平价替代方案 vs 专柜精华横评',
+              en: 'Seasonal redness rescue: 3 budget toner-mask dupes vs department store serums head-to-head',
+              author: '@皮肤管理师Mina',
+              likes: 6420,
+              saves: 4950,
+              tags: ['#精简护肤', '#屏障修护', '#平替测评']
+            },
+            {
+              id: 'sk-4',
+              platform: 'RedNote',
+              title: '第一次买海外小众洁面，这3个成分雷区新手一定要避开',
+              en: 'First time buying indie overseas cleansers? 3 ingredient red flags beginners must avoid',
+              author: '@成分控林浅',
+              likes: 1850,
+              saves: 1410,
+              tags: ['#小众护肤', '#成分拆解', '#测评避坑']
+            }
+          ]
+        },
+        pets: {
+          url: 'www.xiaohongshu.com/search_result?keyword=智能养宠',
+          platform: 'RedNote',
+          notes: [
+            {
+              id: 'pt-1',
+              platform: 'RedNote',
+              title: '养猫三年才懂：自动猫砂盆避坑清单（附静音实测分贝）',
+              en: '3 years with cats: automatic litter box buying pitfalls + real decibel noise measurements',
+              author: '@金渐层奶酪日记',
+              likes: 26900,
+              saves: 19400,
+              tags: ['#智能养宠', '#自动猫砂盆', '#测评避坑']
+            },
+            {
+              id: 'pt-2',
+              platform: 'RedNote',
+              title: '萨摩耶吹水机实测：60斤双层毛从落汤鸡到蓬松云朵只用20分钟',
+              en: 'Samoyed high-velocity dryer test: 60-lb double coat dry & fluffy in 20 minutes flat',
+              author: '@馒头云朵日记',
+              likes: 15800,
+              saves: 11200,
+              tags: ['#萨摩耶洗护', '#智能养宠', '#双层毛护理']
+            },
+            {
+              id: 'pt-3',
+              platform: 'RedNote',
+              title: '家里两只猫一只狗怎么除味？空气净化器真实使用三个月反馈',
+              en: 'Multi-pet odor control (2 cats + 1 dog): honest 90-day HEPA air purifier filter breakdown',
+              author: '@多宠家庭笔记',
+              likes: 4720,
+              saves: 3890,
+              tags: ['#智能养宠', '#多宠除味', '#居家好物']
+            },
+            {
+              id: 'pt-4',
+              platform: 'RedNote',
+              title: '不锈钢宠物饮水机清洗难易度横评：这2个死角最容易藏水垢',
+              en: 'Stainless pet water fountain cleaning teardown: 2 hidden biofilm spots to check',
+              author: '@铲屎官实测局',
+              likes: 1420,
+              saves: 1190,
+              tags: ['#养猫好物', '#测评避坑', '#智能养宠']
+            }
+          ]
+        },
+        desk: {
+          url: 'www.douyin.com/search/极简桌搭',
+          platform: 'Douyin',
+          notes: [
+            {
+              id: 'dk-1',
+              platform: 'Douyin',
+              title: '外企打工人桌面升级：3件让专注力翻倍的极简桌搭神器',
+              en: 'Remote tech worker desk upgrade: 3 minimalist ergonomic pieces that doubled deep-work focus',
+              author: '@陆家嘴极简控',
+              likes: 34200,
+              saves: 21800,
+              tags: ['#极简桌搭', '#效率工具', '#居家办公']
+            },
+            {
+              id: 'dk-2',
+              platform: 'Douyin',
+              title: '用AI做个人知识库第60天：我把阅读和周报时间砍掉了70%',
+              en: 'Day 60 of my AI personal knowledge base: cut reading and weekly reporting time by 70%',
+              author: '@产品经理阿哲',
+              likes: 11900,
+              saves: 9400,
+              tags: ['#AI效率', '#效率工具', '#个人知识库']
+            },
+            {
+              id: 'dk-3',
+              platform: 'Douyin',
+              title: '实测5款Qi2磁吸桌面无线充：发烫降速问题终于有解了吗？',
+              en: 'Testing 5 Qi2 magnetic desk chargers: is thermal throttling finally solved?',
+              author: '@极客桌搭志',
+              likes: 4380,
+              saves: 2910,
+              tags: ['#极简桌搭', '#数码好物', '#测评避坑']
+            },
+            {
+              id: 'dk-4',
+              platform: 'Douyin',
+              title: '百元级护眼屏幕挂灯横评：不反光不频闪哪款最稳？',
+              en: 'Sub-$25 monitor light bar shootout: zero screen glare & flicker comparison',
+              author: '@桌面光影室',
+              likes: 1290,
+              saves: 940,
+              tags: ['#极简桌搭', '#居家办公', '#性价比好物']
+            }
+          ]
+        }
+      };
+
+      var state = {
+        activeFeed: 'skincare',
+        activeTier: 'all',
+        watchlist: { 'sk-1': true },
+        briefVisible: false,
+        toastTimer: null
+      };
+
+      function formatCompact(num) {
+        var n = Number(num) || 0;
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(Math.round(n));
+      }
+
+      function computeMedian(values) {
+        if (!values.length) return 0;
+        var sorted = values.slice().sort(function (a, b) { return a - b; });
+        var mid = Math.floor(sorted.length / 2);
+        if (sorted.length % 2 === 0) {
+          return Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+        }
+        return Math.round(sorted[mid]);
+      }
+
+      function scoreNotes(rawNotes) {
+        var median = computeMedian(rawNotes.map(function (n) { return n.likes; }));
+        var scored = rawNotes.map(function (item) {
+          var tier = 'baseline';
+          if (item.likes >= 10000 || (median > 0 && item.likes >= Math.max(2500, median * 2.5))) {
+            tier = 'breakout';
+          } else if (item.likes >= 2000 || (median > 0 && item.likes >= Math.max(600, median * 1.25))) {
+            tier = 'rising';
+          }
+          return {
+            id: item.id,
+            platform: item.platform,
+            title: item.title,
+            en: item.en,
+            author: item.author,
+            likes: item.likes,
+            saves: item.saves,
+            tags: item.tags,
+            tier: tier
+          };
+        });
+        return { median: median, scored: scored };
+      }
+
+      function buildMarkdownBrief(feedKey) {
+        var feed = SIM_FEEDS[feedKey];
+        var result = scoreNotes(feed.notes);
+        var breakouts = result.scored.filter(function (n) { return n.tier === 'breakout'; });
+        var tagCounts = {};
+        result.scored.forEach(function (n) {
+          n.tags.forEach(function (t) {
+            tagCounts[t] = (tagCounts[t] || 0) + 1;
+          });
+        });
+        var topTags = Object.keys(tagCounts)
+          .sort(function (a, b) { return tagCounts[b] - tagCounts[a]; })
+          .slice(0, 5)
+          .join(', ');
+
+        var lines = [
+          '# RedNote Pulse — Executive Research Brief',
+          '- Source: ' + feed.platform + ' (' + feed.url + ')',
+          '- Scanned Notes: ' + result.scored.length + ' | Breakout Signals: ' + breakouts.length + ' | Feed Median: ' + formatCompact(result.median) + ' likes',
+          '- Top Hashtag Clusters: ' + topTags,
+          '',
+          '## Standout Signals'
+        ];
+        result.scored.forEach(function (n, idx) {
+          lines.push(
+            (idx + 1) + '. [' + n.tier.toUpperCase() + '] ' + n.en + ' (' + formatCompact(n.likes) + ' likes / ' + formatCompact(n.saves) + ' saves · ' + n.author + ')'
+          );
+        });
+        lines.push('');
+        lines.push('> Generated locally by RedNote Pulse — zero server uploads.');
+        return lines.join('\n');
+      }
+
+      function showToast(msg) {
+        var toastEl = document.getElementById('toast');
+        if (!toastEl) return;
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        state.toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 2600);
+      }
+
+      function renderSimulator() {
+        var feed = SIM_FEEDS[state.activeFeed];
+        var result = scoreNotes(feed.notes);
+        var urlEl = document.getElementById('sim-url');
+        var listEl = document.getElementById('sim-notes-list');
+        var briefEl = document.getElementById('sim-brief-drawer');
+
+        if (urlEl) urlEl.textContent = feed.url;
+
+        var breakoutCount = result.scored.filter(function (n) { return n.tier === 'breakout'; }).length;
+        var watchlistCount = Object.keys(state.watchlist).filter(function (k) { return state.watchlist[k]; }).length;
+
+        document.getElementById('sim-kpi-scanned').textContent = String(result.scored.length);
+        document.getElementById('sim-kpi-breakout').textContent = String(breakoutCount);
+        document.getElementById('sim-kpi-median').textContent = formatCompact(result.median);
+        document.getElementById('sim-kpi-watchlist').textContent = String(watchlistCount);
+
+        var filtered = result.scored.filter(function (n) {
+          return state.activeTier === 'all' || n.tier === state.activeTier;
+        });
+
+        while (listEl.firstChild) {
+          listEl.removeChild(listEl.firstChild);
+        }
+
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.className = 'sim-note-card';
+          empty.style.color = 'var(--muted)';
+          empty.textContent = 'No notes match this tier filter in the current feed sample.';
+          listEl.appendChild(empty);
+        } else {
+          filtered.forEach(function (note) {
+            var card = document.createElement('div');
+            card.className = 'sim-note-card';
+
+            var top = document.createElement('div');
+            top.className = 'sim-note-top';
+
+            var badges = document.createElement('div');
+            badges.className = 'sim-badges';
+
+            var tierPill = document.createElement('span');
+            tierPill.className = 'tier-badge tier-' + note.tier;
+            tierPill.textContent = note.tier === 'breakout' ? 'Breakout' : (note.tier === 'rising' ? 'Rising' : 'Baseline');
+
+            var plat = document.createElement('span');
+            plat.className = 'platform-tag';
+            plat.textContent = note.platform;
+
+            badges.appendChild(tierPill);
+            badges.appendChild(plat);
+
+            var saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            var isSaved = Boolean(state.watchlist[note.id]);
+            saveBtn.className = 'save-toggle' + (isSaved ? ' is-saved' : '');
+            saveBtn.textContent = isSaved ? '★ Saved' : '☆ Save';
+            saveBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+            saveBtn.addEventListener('click', function () {
+              state.watchlist[note.id] = !state.watchlist[note.id];
+              renderSimulator();
+              showToast(state.watchlist[note.id] ? 'Added note to local Watchlist' : 'Removed note from Watchlist');
+            });
+
+            top.appendChild(badges);
+            top.appendChild(saveBtn);
+
+            var cn = document.createElement('p');
+            cn.className = 'sim-note-cn';
+            cn.textContent = note.title;
+
+            var en = document.createElement('p');
+            en.className = 'sim-note-en';
+            en.textContent = note.en;
+
+            var meta = document.createElement('div');
+            meta.className = 'sim-note-meta';
+
+            var author = document.createElement('span');
+            author.textContent = note.author + ' · ' + note.tags.slice(0, 2).join(' ');
+
+            var metrics = document.createElement('span');
+            metrics.className = 'sim-metrics tabular';
+            metrics.textContent = '♥ ' + formatCompact(note.likes) + '  ★ ' + formatCompact(note.saves);
+
+            meta.appendChild(author);
+            meta.appendChild(metrics);
+
+            card.appendChild(top);
+            card.appendChild(cn);
+            card.appendChild(en);
+            card.appendChild(meta);
+            listEl.appendChild(card);
+          });
+        }
+
+        if (briefEl) {
+          briefEl.textContent = buildMarkdownBrief(state.activeFeed);
+          briefEl.hidden = !state.briefVisible;
+        }
+      }
+
+      function hydrateCtas() {
+        var cwsLinks = document.querySelectorAll('[data-cta="cws"]');
+        Array.prototype.forEach.call(cwsLinks, function (el) {
+          el.setAttribute('href', LANDING_CONFIG.chromeWebStoreUrl);
+        });
+        var creemLinks = document.querySelectorAll('[data-cta="creem"]');
+        Array.prototype.forEach.call(creemLinks, function (el) {
+          el.setAttribute('href', LANDING_CONFIG.creemCheckoutUrl);
+        });
+        var creemAgencyLinks = document.querySelectorAll('[data-cta="creem-agency"]');
+        Array.prototype.forEach.call(creemAgencyLinks, function (el) {
+          el.setAttribute('href', LANDING_CONFIG.creemAgencyCheckoutUrl);
+        });
+      }
+
+      function init() {
+        hydrateCtas();
+
+        var feedButtons = document.querySelectorAll('[data-feed]');
+        Array.prototype.forEach.call(feedButtons, function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeFeed = btn.getAttribute('data-feed');
+            Array.prototype.forEach.call(feedButtons, function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            renderSimulator();
+          });
+        });
+
+        var tierButtons = document.querySelectorAll('[data-tier]');
+        Array.prototype.forEach.call(tierButtons, function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeTier = btn.getAttribute('data-tier');
+            Array.prototype.forEach.call(tierButtons, function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            renderSimulator();
+          });
+        });
+
+        var scanBtn = document.getElementById('btn-sim-scan');
+        var statusHint = document.getElementById('sim-status-hint');
+        if (scanBtn) {
+          scanBtn.addEventListener('click', function () {
+            scanBtn.disabled = true;
+            scanBtn.textContent = 'Scanning…';
+            if (statusHint) statusHint.textContent = 'Extracting visible cards…';
+            setTimeout(function () {
+              scanBtn.disabled = false;
+              scanBtn.textContent = 'Scan Feed';
+              if (statusHint) statusHint.textContent = 'Scored live · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              renderSimulator();
+              showToast('Scanned ' + SIM_FEEDS[state.activeFeed].notes.length + ' posts and scored engagement tiers');
+            }, 380);
+          });
+        }
+
+        var toggleBriefBtn = document.getElementById('btn-toggle-brief');
+        if (toggleBriefBtn) {
+          toggleBriefBtn.addEventListener('click', function () {
+            state.briefVisible = !state.briefVisible;
+            toggleBriefBtn.setAttribute('aria-expanded', state.briefVisible ? 'true' : 'false');
+            toggleBriefBtn.textContent = state.briefVisible ? 'Hide English Brief' : 'Preview English Brief';
+            renderSimulator();
+          });
+        }
+
+        var copyBriefBtn = document.getElementById('btn-copy-brief');
+        if (copyBriefBtn) {
+          copyBriefBtn.addEventListener('click', function () {
+            var md = buildMarkdownBrief(state.activeFeed);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(md).then(function () {
+                showToast('Copied English Executive Brief (Markdown) to clipboard');
+              }).catch(function () {
+                state.briefVisible = true;
+                renderSimulator();
+                showToast('Brief opened below — ready to copy');
+              });
+            } else {
+              state.briefVisible = true;
+              renderSimulator();
+              showToast('Brief opened below — ready to copy');
+            }
+          });
+        }
+
+        renderSimulator();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedBridge Studio — Open Agentic Web Site for China &amp; RedNote (Xiaohongshu) GTM</title>
+  <meta name="description" content="Open Agentic Web multi-agent site for China &amp; RedNote (Xiaohongshu) GTM. Explore transparent USD tiers, generate live 3-slide Mandarin brand audits, model KOC ROI, and run our portable 4-agent Neuro SAN network in your browser." />
+  <meta property="og:title" content="RedBridge Studio — Autonomous RedNote (Xiaohongshu) Cross-Border GTM Agentic Site" />
+  <meta property="og:description" content="Official Open Agentic Web site with a 4-agent Neuro SAN network, live DOM site actions, BYOK inference, and 3 downloadable sample RedNote PDF audits." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assistant.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+  <style>
+    :root {
+      /* Palette — Editorial Obsidian & Warm Ivory */
+      --obsidian: #0B0C0E;
+      --obsidian-elevated: #121418;
+      --obsidian-card: #16191F;
+      --obsidian-border: rgba(255, 255, 255, 0.09);
+      --obsidian-border-strong: rgba(255, 255, 255, 0.16);
+      --obsidian-ink: #F5F2EB;
+      --obsidian-muted: #9BA3AF;
+      --obsidian-faint: #6B7280;
+
+      --ivory: #FAF8F4;
+      --ivory-subtle: #F2EEE6;
+      --ivory-card: #FFFFFF;
+      --ivory-border: #E5E0D5;
+      --ivory-border-strong: #CFC7B8;
+      --ivory-ink: #121417;
+      --ivory-muted: #555B65;
+
+      /* Accents — Vermilion & Champagne Gold */
+      --vermilion: #D9383A;
+      --vermilion-hover: #BF2D2F;
+      --vermilion-soft-dark: rgba(217, 56, 58, 0.14);
+      --vermilion-soft-light: rgba(217, 56, 58, 0.08);
+      --gold: #C6A26B;
+      --gold-bright: #DEC090;
+      --gold-deep: #9B7A47;
+      --gold-soft-dark: rgba(198, 162, 107, 0.14);
+      --gold-soft-light: rgba(198, 162, 107, 0.12);
+      --emerald: #2FB379;
+
+      /* Typography */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+      /* Layout & Radii */
+      --max-w: 1180px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-light: 0 1px 2px rgba(18, 20, 23, 0.04), 0 12px 32px rgba(18, 20, 23, 0.05);
+      --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--obsidian);
+      color: var(--obsidian-ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--gold);
+      color: var(--obsidian);
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 12, 14, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--obsidian-ink);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1A1D24 0%, #0E1014 100%);
+      border: 1px solid rgba(198, 162, 107, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(198, 162, 107, 0.25);
+      background: rgba(198, 162, 107, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--obsidian-muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--obsidian-ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--obsidian-border);
+      background: transparent;
+      color: var(--obsidian-ink);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--obsidian-border);
+      background: var(--obsidian-elevated);
+      padding: 16px 24px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--obsidian-ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--vermilion);
+      color: #FFFFFF;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 24px rgba(217, 56, 58, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--vermilion-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111317;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--obsidian-border-strong);
+      color: var(--obsidian-ink);
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(198, 162, 107, 0.45);
+    }
+
+    .btn-ghost-light {
+      background: #FFFFFF;
+      border-color: var(--ivory-border-strong);
+      color: var(--ivory-ink);
+    }
+
+    .btn-ghost-light:hover {
+      background: var(--ivory-subtle);
+      border-color: var(--ivory-ink);
+    }
+
+    .btn-dark-solid {
+      background: var(--ivory-ink);
+      color: var(--ivory);
+    }
+
+    .btn-dark-solid:hover {
+      background: #23272E;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 78px 0 86px;
+      background:
+        radial-gradient(65% 55% at 12% 0%, rgba(198, 162, 107, 0.13) 0%, transparent 65%),
+        radial-gradient(50% 45% at 88% 12%, rgba(217, 56, 58, 0.11) 0%, transparent 62%),
+        var(--obsidian);
+      border-bottom: 1px solid var(--obsidian-border);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(198, 162, 107, 0.28);
+      background: rgba(198, 162, 107, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--gold-bright);
+      margin-bottom: 24px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      box-shadow: 0 0 0 3px rgba(217, 56, 58, 0.25);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 700;
+      line-height: 1.09;
+      letter-spacing: -0.032em;
+      color: var(--obsidian-ink);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--gold-bright);
+      font-size: 1.08em;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--obsidian-muted);
+      max-width: 570px;
+      margin-bottom: 28px;
+    }
+
+    .dna-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 32px;
+      font-size: 12.5px;
+      color: #C7CED7;
+    }
+
+    .dna-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dna-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-micro {
+      font-size: 12.5px;
+      color: var(--obsidian-faint);
+    }
+
+    /* Hero Specimen Card */
+    .specimen-card {
+      background: linear-gradient(180deg, rgba(24, 27, 34, 0.96) 0%, rgba(16, 18, 23, 0.98) 100%);
+      border: 1px solid var(--obsidian-border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-dark);
+      position: relative;
+    }
+
+    .specimen-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(198, 162, 107, 0.35), transparent 45%, rgba(217, 56, 58, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .specimen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+
+    .specimen-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .specimen-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--vermilion-soft-dark);
+      color: #FF8E90;
+      border: 1px solid rgba(217, 56, 58, 0.3);
+    }
+
+    .specimen-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .specimen-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .specimen-row strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--obsidian-ink);
+      margin-bottom: 2px;
+    }
+
+    .specimen-row span {
+      font-size: 12px;
+      color: var(--obsidian-muted);
+    }
+
+    .specimen-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold-bright);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .specimen-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--obsidian-border);
+      font-size: 12px;
+      color: var(--obsidian-muted);
+    }
+
+    .ces-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ces-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--obsidian-border);
+      color: #D5DCE4;
+    }
+
+    /* Trust Metrics Strip */
+    .metrics-bar {
+      position: relative;
+      margin-top: 62px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--obsidian-border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      padding: 24px 28px;
+      border-right: 1px solid var(--obsidian-border);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--obsidian-ink);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .metric-num span {
+      color: var(--gold);
+    }
+
+    .metric-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #D8DEE6;
+      margin-bottom: 3px;
+    }
+
+    .metric-sub {
+      font-size: 12.5px;
+      color: var(--obsidian-muted);
+    }
+
+    /* Shared Section System */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-ivory {
+      background: var(--ivory);
+      color: var(--ivory-ink);
+      border-bottom: 1px solid var(--ivory-border);
+    }
+
+    .section-ivory-alt {
+      background: var(--ivory-subtle);
+      color: var(--ivory-ink);
+      border-bottom: 1px solid var(--ivory-border);
+    }
+
+    .section-obsidian {
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .section-obsidian .section-eyebrow {
+      color: var(--gold);
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--ivory-muted);
+    }
+
+    .section-obsidian .section-header p {
+      color: var(--obsidian-muted);
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .compare-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-light);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .compare-index {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .compare-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-deep);
+    }
+
+    .compare-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--ivory-subtle);
+      color: var(--ivory-muted);
+    }
+
+    .compare-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ivory-ink);
+    }
+
+    .compare-block {
+      padding: 15px 16px;
+      border-radius: 12px;
+      font-size: 13.8px;
+      line-height: 1.6;
+    }
+
+    .compare-fail {
+      background: #FDF5F5;
+      border: 1px solid rgba(217, 56, 58, 0.16);
+      color: #5C4445;
+    }
+
+    .compare-win {
+      background: #F6F8F6;
+      border: 1px solid rgba(47, 179, 121, 0.24);
+      color: #1F2925;
+      flex: 1;
+    }
+
+    .compare-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .compare-fail .compare-kicker {
+      color: var(--vermilion);
+    }
+
+    .compare-win .compare-kicker {
+      color: #1E7E55;
+    }
+
+    /* Positioning Pillars Strip */
+    .edge-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .edge-item {
+      background: var(--ivory-subtle);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .edge-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ivory-ink);
+      margin-bottom: 4px;
+    }
+
+    .edge-item p {
+      font-size: 13px;
+      color: var(--ivory-muted);
+      line-height: 1.55;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-light);
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, #14171D 0%, #0E1014 100%);
+      color: var(--obsidian-ink);
+      border-color: rgba(198, 162, 107, 0.45);
+      box-shadow: 0 24px 56px rgba(11, 12, 14, 0.22);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--vermilion);
+      color: #FFFFFF;
+    }
+
+    .price-tier {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .price-desc {
+      font-size: 13.5px;
+      color: var(--ivory-muted);
+      min-height: 44px;
+      margin-bottom: 22px;
+    }
+
+    .price-card.featured .price-desc {
+      color: var(--obsidian-muted);
+    }
+
+    .price-amount-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--ivory-border);
+    }
+
+    .price-card.featured .price-amount-row {
+      border-bottom-color: var(--obsidian-border);
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .price-cadence {
+      font-size: 13.5px;
+      color: var(--ivory-muted);
+      font-weight: 500;
+    }
+
+    .price-card.featured .price-cadence {
+      color: var(--gold-bright);
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.8px;
+      line-height: 1.5;
+      color: #2C313A;
+    }
+
+    .price-card.featured .price-features li {
+      color: #DDE2E9;
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft-light);
+      color: var(--gold-deep);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .price-card.featured .check-icon {
+      background: var(--gold-soft-dark);
+      color: var(--gold-bright);
+    }
+
+    .pricing-footnote {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ivory-muted);
+    }
+
+    /* Interactive ROI & Budget Estimator */
+    .estimator-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .console-panel {
+      background: var(--obsidian-card);
+      border: 1px solid var(--obsidian-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .console-panel-output {
+      background: linear-gradient(160deg, #171B22 0%, #111318 65%, #191416 100%);
+      border: 1px solid rgba(198, 162, 107, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .control-group {
+      margin-bottom: 28px;
+    }
+
+    .control-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .control-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--obsidian-ink);
+    }
+
+    .control-readout {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+
+    .niche-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .niche-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--obsidian-border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--obsidian-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .niche-btn:hover {
+      color: var(--obsidian-ink);
+      border-color: rgba(198, 162, 107, 0.45);
+    }
+
+    .niche-btn[aria-pressed="true"] {
+      background: var(--gold);
+      color: #111317;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 3px solid var(--obsidian);
+      box-shadow: 0 0 0 1px rgba(198, 162, 107, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 3px solid var(--obsidian);
+      box-shadow: 0 0 0 1px rgba(198, 162, 107, 0.7);
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--obsidian-faint);
+      margin-top: 8px;
+    }
+
+    .tier-rec-box {
+      padding: 18px 20px;
+      border-radius: 13px;
+      background: rgba(217, 56, 58, 0.1);
+      border: 1px solid rgba(217, 56, 58, 0.34);
+    }
+
+    .tier-rec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FF9496;
+      margin-bottom: 6px;
+    }
+
+    .tier-rec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tier-rec-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--obsidian-ink);
+    }
+
+    .tier-rec-price {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    .tier-rec-reason {
+      font-size: 13px;
+      color: #D0D6DF;
+      line-height: 1.55;
+    }
+
+    .est-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .est-kpi {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .est-kpi-label {
+      font-size: 12px;
+      color: var(--obsidian-muted);
+      margin-bottom: 6px;
+    }
+
+    .est-kpi-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--obsidian-ink);
+      line-height: 1.15;
+    }
+
+    .est-kpi-val.gold {
+      color: var(--gold-bright);
+    }
+
+    .est-kpi-sub {
+      font-size: 11.5px;
+      color: var(--obsidian-faint);
+      margin-top: 4px;
+    }
+
+    .est-disclaimer {
+      font-size: 12px;
+      color: var(--obsidian-faint);
+      line-height: 1.5;
+    }
+
+    /* Interactive Audit Request Builder */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .audit-form-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-light);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ivory-ink);
+      margin-bottom: 6px;
+    }
+
+    .field label .req {
+      color: var(--vermilion);
+      margin-left: 2px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--ivory-border-strong);
+      background: #FFFFFF;
+      color: var(--ivory-ink);
+      font-size: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ivory-ink);
+      box-shadow: 0 0 0 3px rgba(18, 20, 23, 0.08);
+    }
+
+    .field input.invalid,
+    .field select.invalid {
+      border-color: var(--vermilion);
+      background: #FFF9F9;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .field-error {
+      display: none;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--vermilion);
+      font-weight: 500;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 13px;
+      min-height: 20px;
+      color: #1E7E55;
+      font-weight: 500;
+    }
+
+    .form-status.error {
+      color: var(--vermilion);
+    }
+
+    /* Brief Preview Card */
+    .brief-preview-card {
+      background: var(--obsidian-elevated);
+      color: var(--obsidian-ink);
+      border: 1px solid var(--obsidian-border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(18, 20, 23, 0.14);
+    }
+
+    .brief-topbar {
+      padding: 15px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--obsidian-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brief-topbar-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .brief-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--obsidian-muted);
+    }
+
+    .brief-badge.ready {
+      background: rgba(47, 179, 121, 0.16);
+      color: #6EE7B7;
+      border: 1px solid rgba(47, 179, 121, 0.35);
+    }
+
+    .brief-body {
+      padding: 22px;
+    }
+
+    .hero-grid > *,
+    .estimator-shell > *,
+    .audit-grid > *,
+    .compare-grid > *,
+    .pricing-grid > * {
+      min-width: 0;
+    }
+
+    .brief-pre {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.72;
+      color: #E2E7EE;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+      overflow-x: auto;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 280px;
+    }
+
+    .brief-actions {
+      padding: 16px 22px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .brief-note {
+      padding: 0 22px 20px;
+      font-size: 12px;
+      color: var(--obsidian-faint);
+      line-height: 1.5;
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--ivory-card);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--ivory-border-strong);
+      box-shadow: var(--shadow-light);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ivory-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--ivory-border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--ivory-muted);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--ivory-ink);
+      border-color: var(--ivory-ink);
+      color: var(--ivory);
+    }
+
+    .faq-answer {
+      padding: 0 24px 22px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ivory-muted);
+      border-top: 1px solid rgba(229, 224, 213, 0.55);
+      padding-top: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      padding: 64px 0 42px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--obsidian-border);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--obsidian-muted);
+      max-width: 380px;
+      line-height: 1.65;
+    }
+
+    .footer-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #9EE6C2;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(47, 179, 121, 0.22);
+    }
+
+    .payment-block-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--obsidian-faint);
+      margin-bottom: 12px;
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--obsidian-border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: #DCE2EA;
+    }
+
+    .pay-badge span {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--obsidian-faint);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--obsidian-ink);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1020px) {
+      .hero-grid,
+      .estimator-shell,
+      .audit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .compare-grid,
+      .pricing-grid,
+      .edge-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .price-desc {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 48px 0 56px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .metrics-bar {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 40px;
+      }
+
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--obsidian-border);
+        padding: 20px 22px;
+      }
+
+      .metric-cell:last-child {
+        border-bottom: none;
+      }
+
+      .form-row-2,
+      .est-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .console-panel,
+      .console-panel-output,
+      .audit-form-card {
+        padding: 22px;
+      }
+
+      .btn {
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .eyebrow-pill {
+        font-size: 10.5px;
+        line-height: 1.45;
+        border-radius: 14px;
+        max-width: 100%;
+      }
+
+      .specimen-card {
+        padding: 18px;
+      }
+
+      .specimen-row,
+      .specimen-footer {
+        flex-wrap: wrap;
+      }
+
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="RedBridge Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 12.5V9.2C2 5.9 4.7 3.2 8 3.2C11.3 3.2 14 5.9 14 9.2V12.5" stroke="#D9383A" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4.8 12.5V9.5C4.8 7.7 6.2 6.3 8 6.3C9.8 6.3 11.2 7.7 11.2 9.5V12.5" stroke="#C6A26B" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="1.5" y1="12.5" x2="14.5" y2="12.5" stroke="#F5F2EB" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>RedBridge Studio</span>
+        <span class="brand-tag">HK · SH</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#assistant">AI Agent</a></li>
+          <li><a href="#audit-studio">3-Slide Preview</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#estimator">ROI Estimator</a></li>
+          <li><a href="#audit">Free Audit</a></li>
+          <li><a href="./pulse/index.html">RedNote Pulse</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#assistant" class="btn btn-primary btn-sm">Launch GTM Agent</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#assistant">AI Agent (Open Agentic Web)</a></li>
+        <li><a href="#audit-studio">Live 3-Slide Preview</a></li>
+        <li><a href="#why-rednote">Why RedNote</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#estimator">ROI Estimator</a></li>
+        <li><a href="#audit">Free 3-Slide Audit</a></li>
+        <li><a href="./pulse/index.html">RedNote Pulse Extension</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#assistant" class="btn btn-primary" style="width:100%;">Launch Live GTM Agent</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SECTION A: HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>OPEN AGENTIC WEB &middot; 4-AGENT REDNOTE (XIAOHONGSHU) GTM STUDIO</span>
+            </div>
+
+            <h1>
+              Enter China’s #1 High-Intent Consumer &amp; Tech Platform — <em>Without Hiring a 10-Person Local Team</em>
+            </h1>
+
+            <p class="hero-lead">
+              RedNote (Xiaohongshu) is where Chinese buyers, overseas diaspora shoppers, and APAC AI builders search before they buy. Explore with our browser-native <strong>4-agent Open Agentic Web assistant</strong> below — generating live 3-slide Mandarin brand audits, KOC ROI models, and confirmed 48-hour briefs directly on this page.
+            </p>
+
+            <div class="dna-strip" aria-label="Studio positioning">
+              <span><i class="dna-dot" aria-hidden="true"></i> Hong Kong / Shanghai Bilingual Team</span>
+              <span><i class="dna-dot" aria-hidden="true"></i> Ex-Xiaohongshu Platform Insider DNA</span>
+              <span><i class="dna-dot" aria-hidden="true"></i> Portable Neuro SAN HOCON + BYOK Runtime</span>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#assistant" class="btn btn-primary" id="heroAgentCta">
+                <span>Launch Live GTM Agent</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#audit-studio" class="btn btn-gold" id="heroAuditCta">Preview 3-Slide Audit</a>
+              <a href="#estimator" class="btn btn-ghost-dark">Estimate ROI</a>
+            </div>
+            <p class="hero-micro">Delivered in 48 hours as a concise PDF &middot; Runs 100% in your browser via Open Agentic Web MVP 0.3 &middot; Zero lock-in</p>
+          </div>
+
+          <!-- Editorial Specimen Preview -->
+          <aside class="specimen-card" aria-label="Sample RedNote Audit Preview">
+            <div class="specimen-top">
+              <span class="specimen-title">3-Slide Brand Audit &middot; Preview</span>
+              <span class="specimen-pill">48h Delivery</span>
+            </div>
+
+            <div class="specimen-rows">
+              <div class="specimen-row">
+                <div>
+                  <strong>01 / Category Search &amp; Daigou Footprint</strong>
+                  <span>Live Mandarin search queries + competitor share of voice</span>
+                </div>
+                <div class="specimen-val tabular">300M+ MAU</div>
+              </div>
+              <div class="specimen-row">
+                <div>
+                  <strong>02 / Native Cultural Hook Rewrites</strong>
+                  <span>2 ready-to-publish RedNote cover &amp; copy blueprints</span>
+                </div>
+                <div class="specimen-val">CES-First</div>
+              </div>
+              <div class="specimen-row">
+                <div>
+                  <strong>03 / 30-Day Blue-V &amp; KOC Roadmap</strong>
+                  <span>Zero-entity cross-border verification + micro-KOC mix</span>
+                </div>
+                <div class="specimen-val tabular">From $1,500</div>
+              </div>
+            </div>
+
+            <div class="specimen-footer">
+              <span>Built for RedNote CES Weighting:</span>
+              <div class="ces-badges">
+                <span class="ces-chip">Saves &times;4</span>
+                <span class="ces-chip">Comments &times;4</span>
+                <span class="ces-chip">Shares &times;8</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Trust Metrics Strip -->
+        <div class="metrics-bar" role="region" aria-label="Key platform and studio metrics">
+          <div class="metric-cell">
+            <div class="metric-num tabular">300M<span>+</span></div>
+            <div class="metric-label">MAU on RedNote (Xiaohongshu)</div>
+            <div class="metric-sub">Search-first urban shoppers &amp; APAC AI early adopters</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num tabular">48<span>-Hour</span></div>
+            <div class="metric-label">Custom Brand Audit</div>
+            <div class="metric-sub">Real Chinese search demand + 2 localized creative hooks</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num tabular">100<span>%</span></div>
+            <div class="metric-label">Native Chinese Localization</div>
+            <div class="metric-sub">Culturally fluent Mandarin copy — never literal translation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION A2: OPEN AGENTIC WEB MULTI-AGENT ASSISTANT -->
+    <section class="section section-obsidian assistant-section" id="assistant" aria-labelledby="assistant-heading">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <span class="section-eyebrow">Open Agentic Web &middot; MVP Profile 0.3</span>
+          <h2 id="assistant-heading">Ask the <em>RedBridge Multi-Agent</em> GTM Assistant</h2>
+          <p>
+            Run our portable 4-agent Neuro SAN network directly in your browser using your own LLM key (Otari, OpenRouter, OpenAI, Anthropic, or Gemini). The agents read real studio data, mutate the live 3-Slide Audit Preview and ROI Estimator on this page, and confirm before finalizing your 48-hour audit brief.
+          </p>
+          <p class="assistant-note">
+            Your chat messages and the page data the assistant reads go directly to the LLM provider you choose in <strong>AI model settings</strong> below (never stored on a RedBridge server). Any irreversible action opens a browser confirmation dialog first.
+          </p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        </div>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+
+        <!-- Zero-Key Live Action Preview, 4-Agent Topology & Protocol Artifacts -->
+        <div class="agentic-inspector" aria-label="Open Agentic Web Inspector and Zero-Key Preview">
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <span class="inspector-kicker">No-Key Quick Preview &middot; Live Site Actions</span>
+              <span class="specimen-pill">Shared App.page State</span>
+            </div>
+            <h3>Trigger Registered Website Actions Instantly (No API Key Required)</h3>
+            <p>
+              Inspect how our 6 registered <code>site-actions.js</code> tools mutate the live DOM on this page using the exact same shared methods called by the multi-agent runtime. Click any action below to execute it and view its structured tool receipt — or configure your BYOK key in <strong>AI model settings</strong> above to converse with all 4 agents live.
+            </p>
+            <div class="inspector-btn-grid">
+              <button type="button" class="inspector-action-btn" data-inspector-action="audit-zooki">Run <code>generate_rednote_audit</code> (Zooki UK)</button>
+              <button type="button" class="inspector-action-btn" data-inspector-action="audit-wanaka">Run <code>generate_rednote_audit</code> (Wanaka AI)</button>
+              <button type="button" class="inspector-action-btn" data-inspector-action="roi-ai-scale">Run <code>calculate_gtm_roi</code> (AI / SaaS 240 Leads)</button>
+              <button type="button" class="inspector-action-btn" data-inspector-action="select-growth">Run <code>select_pilot_package</code> (Growth Retainer)</button>
+              <button type="button" class="inspector-action-btn" data-inspector-action="list-pdfs">Run <code>list_sample_audits</code> (3 Live PDFs)</button>
+            </div>
+            <div class="inspector-receipt-meta" id="inspectorReceiptMeta" role="status" aria-live="polite">
+              Click any action above to inspect its live JSON receipt &amp; see the page update in real time.
+            </div>
+            <pre class="inspector-receipt" id="inspectorReceipt">{
+  "network": "redbridge_gtm_network",
+  "front_man": "redbridge_concierge",
+  "agents": 4,
+  "registered_actions": [
+    "get_studio_catalog [read, bridge-shared]",
+    "list_sample_audits [read, bridge-shared]",
+    "generate_rednote_audit [write]",
+    "calculate_gtm_roi [write]",
+    "select_pilot_package [write]",
+    "submit_audit_request [irreversible, dialog-confirmed]"
+  ]
+}</pre>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <span class="inspector-kicker">Neuro SAN HOCON &middot; 4-Agent Topology</span>
+              <span class="specimen-pill">CORS + Bridge Ready</span>
+            </div>
+            <h3>Portable Multi-Agent Architecture &amp; Companion Tool</h3>
+
+            <div class="topology-grid" aria-label="Four-agent network topology">
+              <div class="agent-node front">
+                <div class="agent-node-role">Front Orchestrator</div>
+                <strong>redbridge_concierge</strong>
+                <span>Catalog &amp; PDF reads, CRUSE UI, delegates to 3 specialists.</span>
+              </div>
+              <div class="agent-node">
+                <div class="agent-node-role">Specialist 01 &middot; Search</div>
+                <strong>mandarin_demand_analyst</strong>
+                <span>Mandarin search queries, category whitespace &amp; live audit previews.</span>
+              </div>
+              <div class="agent-node">
+                <div class="agent-node-role">Specialist 02 &middot; Creative</div>
+                <strong>rednote_ces_strategist</strong>
+                <span>CES hooks (Saves &times;4 / Shares &times;8), cover direction &amp; trap fixes.</span>
+              </div>
+              <div class="agent-node">
+                <div class="agent-node-role">Specialist 03 &middot; Actions</div>
+                <strong>gtm_pilot_planner</strong>
+                <span>ROI modeling, tier config &amp; sole owner of confirmed brief submission.</span>
+              </div>
+            </div>
+
+            <div class="companion-banner">
+              <strong>Community Companion Tool: RedNote Pulse v1.1.0 (Agentic Edition)</strong>
+              <p>
+                Open-source Manifest V3 Chrome Side-Panel research agent that extracts live Xiaohongshu &amp; Douyin DOM feeds, clusters Chinese consumer objections, and exports 3-slide visual decks locally.
+              </p>
+              <div class="companion-links">
+                <a href="./pulse/index.html" id="link-rednote-pulse">Explore RedNote Pulse v1.1.0 &rarr;</a>
+                <a href="./pulse/privacy-policy.html" id="link-pulse-privacy">Privacy Policy</a>
+                <a href="./ai-stack/index.html" id="link-ai-stack">2027 Solo AI Stack</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="inspector-kicker" style="margin-bottom: 8px;">Public Open Agentic Web Artifacts (CORS Enabled)</div>
+              <div class="artifact-links">
+                <a class="artifact-chip" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+                <a class="artifact-chip" href="./redbridge_gtm_network.network.json" target="_blank" rel="noopener">redbridge_gtm_network.network.json</a>
+                <a class="artifact-chip" href="./redbridge_gtm_network.hocon" target="_blank" rel="noopener">redbridge_gtm_network.hocon</a>
+                <a class="artifact-chip" href="./agent-mcp.json" target="_blank" rel="noopener">agent-mcp.json</a>
+                <a class="artifact-chip" href="./.well-known/nsdeploy.json" target="_blank" rel="noopener">.well-known/nsdeploy.json</a>
+                <a class="artifact-chip" href="./.well-known/nsdeploy-agent.json" target="_blank" rel="noopener">.well-known/nsdeploy-agent.json</a>
+                <a class="artifact-chip" href="./links.json" target="_blank" rel="noopener">links.json</a>
+                <a class="artifact-chip" href="./bridge/agent-manifest.json" target="_blank" rel="noopener">bridge/agent-manifest.json</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION A3: LIVE INTERACTIVE 3-SLIDE REDNOTE AUDIT STUDIO -->
+    <section class="section section-obsidian" id="audit-studio" aria-labelledby="audit-studio-heading">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 32px;">
+          <span class="section-eyebrow">Live Site Action Target &middot; website_generate_rednote_audit</span>
+          <h2 id="audit-studio-heading">Interactive <em>3-Slide RedNote Audit</em> Preview &amp; Live PDFs</h2>
+          <p>
+            Updated live by both humans below and our multi-agent assistant via <code>website_generate_rednote_audit</code>. Test a preset, enter your own brand, or inspect our 3 full downloadable executive audit PDFs.
+          </p>
+        </div>
+
+        <div class="audit-studio-bar">
+          <div class="audit-preset-row">
+            <span class="audit-preset-label">Instant Benchmarks:</span>
+            <button type="button" class="preview-preset-btn" data-brand="Zooki" data-niche="wellness" data-hero="Marine Collagen &amp; Liposomal Vitamin C Sachets" data-origin="United Kingdom">Zooki (UK Wellness)</button>
+            <button type="button" class="preview-preset-btn" data-brand="Native Pet" data-niche="pet" data-hero="Organic Pumpkin Powder, Probiotic &amp; Bone Broth" data-origin="United States">Native Pet (USA Pet)</button>
+            <button type="button" class="preview-preset-btn" data-brand="Wanaka Studio" data-niche="ai-saas" data-hero="Prompt-to-3D Multiplayer Game Engine" data-origin="Global AI SaaS">Wanaka Studio (AI SaaS)</button>
+          </div>
+          <span class="brief-badge ready" id="auditStudioBadge">Sample Preview</span>
+        </div>
+
+        <form class="quick-audit-form" id="quickAuditPreviewForm" aria-label="Generate live 3-slide RedNote audit preview">
+          <div class="quick-field">
+            <label for="previewBrandInput">Brand / Product Name</label>
+            <input type="text" id="previewBrandInput" name="previewBrand" maxlength="80" placeholder="e.g. Aesop, Linear, Fellow" />
+          </div>
+          <div class="quick-field">
+            <label for="previewNicheSelect">Category Niche</label>
+            <select id="previewNicheSelect" name="previewNiche">
+              <option value="beauty">Beauty &amp; Skincare</option>
+              <option value="ai-saas">AI / SaaS</option>
+              <option value="pet">Pet &amp; Lifestyle</option>
+              <option value="wellness" selected>Wellness &amp; Health</option>
+              <option value="hardware">Outdoor / Coffee / Tech</option>
+            </select>
+          </div>
+          <div class="quick-field">
+            <label for="previewHeroInput">Hero Product / Wedge (Optional)</label>
+            <input type="text" id="previewHeroInput" name="previewHero" maxlength="120" placeholder="e.g. Liposomal Collagen Sachets" />
+          </div>
+          <button type="submit" class="btn btn-gold btn-sm">Update 3-Slide Preview</button>
+          <div class="preview-form-status" id="previewFormStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="slides-deck-shell" aria-live="polite">
+          <div class="slides-deck-head">
+            <div>
+              <h3 id="auditStudioBrandHeading">Zooki &middot; Wellness &amp; Health</h3>
+              <p class="slides-deck-meta" id="auditStudioMeta">United Kingdom &middot; Hero Wedge: Marine Collagen &amp; Liposomal Vitamin C Sachets</p>
+            </div>
+            <a href="audits/RedNote-3Slide-Audit-Zooki-UK.pdf" class="btn btn-ghost-dark btn-sm" id="slide3PdfLink" target="_blank" rel="noopener">Open Related PDF Benchmark (Zooki UK) &rarr;</a>
+          </div>
+
+          <div class="slides-grid">
+            <article class="slide-card">
+              <div class="slide-kicker">Slide 01 &middot; Mandarin Search Demand</div>
+              <p class="slide-thesis" id="slide1Thesis"></p>
+              <ul class="slide-query-list" id="slide1Queries"></ul>
+            </article>
+
+            <article class="slide-card">
+              <div class="slide-kicker">Slide 02 &middot; Native CES Hooks &amp; Compliance</div>
+              <div id="slide2Hooks" style="display:flex;flex-direction:column;gap:10px;"></div>
+              <div class="slide-trap-grid">
+                <div class="slide-trap-bad"><strong>&times; Trap:</strong> <span id="slide2TrapBad"></span></div>
+                <div class="slide-trap-fix"><strong>&check; RedBridge Fix:</strong> <span id="slide2TrapFix"></span></div>
+              </div>
+            </article>
+
+            <article class="slide-card">
+              <div class="slide-kicker">Slide 03 &middot; 30-Day Blue-V &amp; KOC Roadmap</div>
+              <div class="slide-tier-pill" id="slide3Tier">Growth Retainer ($2,900/mo)</div>
+              <ul class="slide-week-list" id="slide3Weeks"></ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="sample-pdfs-strip" aria-label="Downloadable real sample 3-slide audit PDFs">
+          <a class="sample-pdf-card" href="audits/RedNote-3Slide-Audit-Zooki-UK.pdf" target="_blank" rel="noopener">
+            <div>
+              <span class="sample-pdf-tag">Sample PDF 01 &middot; Wellness (UK)</span>
+              <strong>Zooki — Liposomal Oral Beauty</strong>
+              <p>Harrods/Selfridges prestige wedge, 6 Mandarin queries &amp; 3 ready-to-shoot CES concepts.</p>
+            </div>
+            <span class="sample-pdf-cta">Open 3-Slide PDF &rarr;</span>
+          </a>
+          <a class="sample-pdf-card" href="audits/RedNote-3Slide-Audit-NativePet-USA.pdf" target="_blank" rel="noopener">
+            <div>
+              <span class="sample-pdf-tag">Sample PDF 02 &middot; Pet DTC (USA)</span>
+              <strong>Native Pet — Clean-Label Pet Care</strong>
+              <p>Zero-filler vet ingredient teardowns, picky-eater ASMR demo &amp; multi-breed KOC wave.</p>
+            </div>
+            <span class="sample-pdf-cta">Open 3-Slide PDF &rarr;</span>
+          </a>
+          <a class="sample-pdf-card" href="audits/RedNote-3Slide-Audit-WanakaStudio-AI.pdf" target="_blank" rel="noopener">
+            <div>
+              <span class="sample-pdf-tag">Sample PDF 03 &middot; AI SaaS</span>
+              <strong>Wanaka Studio — AI 3D Game Engine</strong>
+              <p>Product Hunt momentum to APAC indie-dev signups via browser multiplayer demos.</p>
+            </div>
+            <span class="sample-pdf-cta">Open 3-Slide PDF &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: WHY WESTERN BRANDS FAIL ON REDNOTE -->
+    <section class="section section-ivory" id="why-rednote">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The RedNote Reality Check</span>
+          <h2>Why Western Brands Fail on RedNote — <em>and How We Engineer Traction</em></h2>
+          <p>
+            RedNote is not “Chinese Instagram.” Users open it like Google + Reddit + Pinterest combined to validate purchases before spending. Copying Western playbooks burns budget silently.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <div class="compare-index">
+              <span class="compare-num">01 / MESSAGING</span>
+              <span class="compare-tag">Cultural Fit</span>
+            </div>
+            <h3>Direct English Translation vs. Native RedNote Cultural Hooks</h3>
+            <div class="compare-block compare-fail">
+              <div class="compare-kicker">&times; Why Brands Stall</div>
+              Translating US Instagram captions into textbook Mandarin feels sterile and corporate. Chinese readers recognize “translation tone” in 0.5 seconds and scroll right past.
+            </div>
+            <div class="compare-block compare-win">
+              <div class="compare-kicker">&check; The RedBridge Standard</div>
+              We rebuild every angle around native Chinese search psychology, relatable peer reviews, thumb-stopping cover typography, and conversion triggers native to RedNote.
+            </div>
+          </article>
+
+          <article class="compare-card">
+            <div class="compare-index">
+              <span class="compare-num">02 / ECONOMICS</span>
+              <span class="compare-tag">Speed &amp; Cost</span>
+            </div>
+            <h3>Generic $10k/mo Agencies vs. AI-Accelerated Boutique Execution</h3>
+            <div class="compare-block compare-fail">
+              <div class="compare-kicker">&times; Why Brands Burn Cash</div>
+              Traditional China agencies lock you into $8k–$15k/mo retainers, assign junior account managers, and take three weeks to produce generic deck-ware.
+            </div>
+            <div class="compare-block compare-win">
+              <div class="compare-kicker">&check; The RedBridge Standard</div>
+              Senior Hong Kong &amp; Shanghai bilingual strategists paired with AI-accelerated visual &amp; editorial pipelines deliver 3&times; faster creative testing at transparent boutique pricing.
+            </div>
+          </article>
+
+          <article class="compare-card">
+            <div class="compare-index">
+              <span class="compare-num">03 / DISTRIBUTION</span>
+              <span class="compare-tag">Algorithm</span>
+            </div>
+            <h3>Guessing vs. Insider Algorithm Architecture</h3>
+            <div class="compare-block compare-fail">
+              <div class="compare-kicker">&times; Why Views Flatline</div>
+              Posting pretty product shots without keyword architecture, CES engagement triggers, or KOC density traps accounts in the 200-view sandbox indefinitely.
+            </div>
+            <div class="compare-block compare-win">
+              <div class="compare-kicker">&check; The RedBridge Standard</div>
+              Built on ex-Xiaohongshu platform insider DNA: systematic Mandarin SEO keyword clustering, high-save post formats, compliant Blue-V setup, and tiered micro-KOC seeding.
+            </div>
+          </article>
+        </div>
+
+        <div class="edge-strip">
+          <div class="edge-item">
+            <strong>Hong Kong / Shanghai Bilingual Team</strong>
+            <p>Zero lost-in-translation briefings. Weekly strategy and ROI reporting in crisp executive English; daily execution in native Chinese.</p>
+          </div>
+          <div class="edge-item">
+            <strong>Ex-Xiaohongshu Platform Insider DNA</strong>
+            <p>Deep fluency in RedNote content compliance, traffic pool escalation, Blue-V cross-border onboarding, and Juguang search ads.</p>
+          </div>
+          <div class="edge-item">
+            <strong>AI-Accelerated Native Execution</strong>
+            <p>We combine human cultural taste with rapid AI-assisted layout, trend mining, and localization workflows — shipping in days, not quarters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: 3-TIER TRANSPARENT USD PRICING -->
+    <section class="section section-ivory-alt" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Transparent 2026 USD Pricing</span>
+          <h2>Start Small to Validate Demand, <em>Scale When the Signal Hits</em></h2>
+          <p>
+            No opaque agency percentage markups. No 12-month lock-ins. Start with a one-time launch kit or plug in a dedicated monthly growth team.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <article class="price-card" id="tier-card-pilot">
+            <h3 class="price-tier">Pilot Audit &amp; Launch Kit</h3>
+            <p class="price-desc">Validate real Chinese demand and launch your official RedNote presence in 14 days.</p>
+            <div class="price-amount-row">
+              <span class="price-amount tabular">$1,500</span>
+              <span class="price-cadence">one-time</span>
+            </div>
+            <ul class="price-features">
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Official brand positioning &amp; native Mandarin messaging playbook</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Competitor &amp; high-intent Chinese search keyword tear-down</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Blue-V cross-border verification roadmap (no Chinese WFOE needed)</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>10 native RedNote posts (headlines, cover design direction &amp; copy)</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>5 micro-KOC seeding briefs ready for immediate creator outreach</span></li>
+            </ul>
+            <a href="#audit" class="btn btn-ghost-light select-tier-btn" data-tier-id="pilot" data-tier="Pilot Audit &amp; Launch Kit ($1,500 one-time)">
+              Start With Pilot Kit
+            </a>
+          </article>
+
+          <!-- Tier 2 (Featured) -->
+          <article class="price-card featured" id="tier-card-growth">
+            <span class="popular-badge">Most Popular</span>
+            <h3 class="price-tier">Growth Retainer</h3>
+            <p class="price-desc">Hands-off monthly RedNote organic engine, community lead capture, and KOC seeding.</p>
+            <div class="price-amount-row">
+              <span class="price-amount tabular">$2,900</span>
+              <span class="price-cadence">/ month</span>
+            </div>
+            <ul class="price-features">
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>16–20 native graphic &amp; short-video RedNote posts per month</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Daily Mandarin community, comment &amp; DM lead management</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>15 micro-KOC seeding operations / month (vetting, briefing &amp; QA)</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Bi-weekly executive English ROI, saves &amp; search-rank report</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Month-to-month flexibility after initial 30-day sprint</span></li>
+            </ul>
+            <a href="#audit" class="btn btn-gold select-tier-btn" data-tier-id="growth" data-tier="Growth Retainer ($2,900/mo)">
+              Get Free Audit for Growth
+            </a>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="price-card" id="tier-card-full_gtm">
+            <h3 class="price-tier">Full China GTM &amp; Ads</h3>
+            <p class="price-desc">Full-funnel China acquisition combining organic KOC trust with paid search &amp; Douyin scale.</p>
+            <div class="price-amount-row">
+              <span class="price-amount tabular">$4,900</span>
+              <span class="price-cadence">/ month</span>
+            </div>
+            <ul class="price-features">
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Everything in Growth Retainer included</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Juguang (聚光) paid search &amp; discovery ad amplification management</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Douyin cross-platform short-video adaptation &amp; distribution</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>1688 / China local fulfillment &amp; cross-border checkout advisory</span></li>
+              <li><span class="check-icon" aria-hidden="true">&check;</span><span>Dedicated private Slack channel &amp; weekly executive sync</span></li>
+            </ul>
+            <a href="#audit" class="btn btn-dark-solid select-tier-btn" data-tier-id="full_gtm" data-tier="Full China GTM &amp; Ads ($4,900/mo)">
+              Scope Full China GTM
+            </a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          Paid ad spend (Juguang) and optional paid celebrity KOL placements are funded directly by the client with zero hidden markups.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION D: INTERACTIVE INSTANT ROI & BUDGET ESTIMATOR -->
+    <section class="section section-obsidian" id="estimator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Planning Console</span>
+          <h2>Instant RedNote <em>ROI &amp; Budget</em> Estimator</h2>
+          <p>
+            Model your category, monthly lead goal, and average order or annual customer value to estimate micro-KOC seeding volume, break-even orders, and the right RedBridge tier.
+          </p>
+        </div>
+
+        <div class="estimator-shell">
+          <!-- Controls -->
+          <div class="console-panel">
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label" id="nicheGroupLabel">1. Select Your Niche / Category</span>
+              </div>
+              <div class="niche-pills" role="group" aria-labelledby="nicheGroupLabel" id="nichePills">
+                <button type="button" class="niche-btn" data-niche="beauty" aria-pressed="true">Beauty &amp; Skincare</button>
+                <button type="button" class="niche-btn" data-niche="ai-saas" aria-pressed="false">AI / SaaS</button>
+                <button type="button" class="niche-btn" data-niche="pet" aria-pressed="false">Pet &amp; Lifestyle</button>
+                <button type="button" class="niche-btn" data-niche="wellness" aria-pressed="false">Wellness &amp; Health</button>
+                <button type="button" class="niche-btn" data-niche="hardware" aria-pressed="false">Outdoor / Coffee / Tech</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="leadsSlider">2. Target Monthly Qualified Leads / Inquiries</label>
+                <span class="control-readout tabular" id="leadsValue">120 / mo</span>
+              </div>
+              <input type="range" id="leadsSlider" min="20" max="500" step="10" value="120" />
+              <div class="range-scale">
+                <span>20 (Test)</span>
+                <span>150 (Growth)</span>
+                <span>300+ (Scale)</span>
+                <span>500</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="aovSlider">3. Product AOV or Annual Customer Value (USD)</label>
+                <span class="control-readout tabular" id="aovValue">$95</span>
+              </div>
+              <input type="range" id="aovSlider" min="25" max="600" step="5" value="95" />
+              <div class="range-scale">
+                <span>$25</span>
+                <span>$150</span>
+                <span>$350</span>
+                <span>$600</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Outputs -->
+          <div class="console-panel-output" aria-live="polite">
+            <div>
+              <div class="tier-rec-box">
+                <div class="tier-rec-kicker">Recommended RedBridge Tier</div>
+                <div class="tier-rec-head">
+                  <span class="tier-rec-name" id="recTierName">Growth Retainer</span>
+                  <span class="tier-rec-price tabular" id="recTierPrice">$2,900/mo</span>
+                </div>
+                <p class="tier-rec-reason" id="recTierReason">
+                  Balances consistent organic search capture (16–20 native posts/mo) with steady micro-KOC social proof to sustain 100+ monthly inquiries.
+                </p>
+              </div>
+
+              <div class="est-kpi-grid" style="margin-top: 18px;">
+                <div class="est-kpi">
+                  <div class="est-kpi-label">Est. KOC Seeding Volume</div>
+                  <div class="est-kpi-val tabular" id="estKoc">14–18 / mo</div>
+                  <div class="est-kpi-sub" id="estKocNote">Micro-KOCs (2k–30k followers)</div>
+                </div>
+                <div class="est-kpi">
+                  <div class="est-kpi-label">Break-Even Orders</div>
+                  <div class="est-kpi-val gold tabular" id="estBreakeven">31 orders</div>
+                  <div class="est-kpi-sub" id="estBreakevenNote">To cover $2,900 fee at $95 AOV</div>
+                </div>
+                <div class="est-kpi">
+                  <div class="est-kpi-label">Projected Monthly Orders</div>
+                  <div class="est-kpi-val tabular" id="estOrders">20 orders</div>
+                  <div class="est-kpi-sub" id="estConvNote">At ~17% category lead close rate</div>
+                </div>
+                <div class="est-kpi">
+                  <div class="est-kpi-label">Est. Monthly Gross Revenue</div>
+                  <div class="est-kpi-val gold tabular" id="estRevenue">$1,900</div>
+                  <div class="est-kpi-sub" id="estPaybackNote">Plus compounding evergreen search equity</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-gold" id="applyEstimatorBtn" style="width: 100%; margin-bottom: 12px;">
+                <span>Pre-Fill My Free 3-Slide Audit With These Targets</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="est-disclaimer">
+                Directional planning model based on typical RedNote category search &amp; KOC engagement benchmarks. Exact keyword volume is verified manually in your free 3-slide audit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E: INTERACTIVE FREE 3-SLIDE AUDIT REQUEST FORM -->
+    <section class="section section-ivory" id="audit">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Zero-Risk First Step</span>
+          <h2>Generate Your Free <em>3-Slide RedNote Audit</em> Request</h2>
+          <p>
+            Tell us your brand and target category. We check live Mandarin search demand on RedNote, uncover existing daigou or competitor gaps, and send a custom 3-slide PDF within 48 hours.
+          </p>
+        </div>
+
+        <div class="audit-grid">
+          <!-- Static Zero-Backend Validated Form -->
+          <div class="audit-form-card">
+            <form id="auditForm" aria-label="Free 3-Slide RedNote Audit Request" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="brandName">Brand or Product Name <span class="req">*</span></label>
+                  <input type="text" id="brandName" name="brandName" autocomplete="organization" maxlength="100" aria-describedby="brandNameError" placeholder="e.g. Aesop / Linear / PawCraft" required />
+                  <p class="field-error" id="brandNameError">Please enter your brand or product name.</p>
+                </div>
+
+                <div class="field">
+                  <label for="workEmail">Work Email <span class="req">*</span></label>
+                  <input type="email" id="workEmail" name="workEmail" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="workEmailError" placeholder="founder@yourbrand.com" required />
+                  <p class="field-error" id="workEmailError">Please enter a valid work email address.</p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="brandUrl">Website / Shopify / Product Hunt URL <span class="req">*</span></label>
+                  <input type="url" id="brandUrl" name="brandUrl" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" aria-describedby="brandUrlError" placeholder="https://yourbrand.com" required />
+                  <p class="field-error" id="brandUrlError">Please enter your website or product URL (e.g. yourbrand.com).</p>
+                </div>
+
+                <div class="field">
+                  <label for="auditNiche">Category / Niche <span class="req">*</span></label>
+                  <select id="auditNiche" name="auditNiche" required>
+                    <option value="Beauty & Skincare">Beauty &amp; Skincare</option>
+                    <option value="AI / SaaS & Dev Tools">AI / SaaS &amp; Dev Tools</option>
+                    <option value="Pet & Lifestyle">Pet &amp; Lifestyle</option>
+                    <option value="Wellness & Supplements">Wellness &amp; Supplements</option>
+                    <option value="Outdoor / Coffee / Tech Hardware">Outdoor / Coffee / Tech Hardware</option>
+                    <option value="Other Consumer / B2B Brand">Other Consumer / B2B Brand</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="tierInterest">Preferred Engagement Tier</label>
+                <select id="tierInterest" name="tierInterest">
+                  <option value="Unsure — Recommend in 3-Slide Audit">Unsure — Recommend in 3-Slide Audit</option>
+                  <option value="Pilot Audit & Launch Kit ($1,500 one-time)">Pilot Audit &amp; Launch Kit ($1,500 one-time)</option>
+                  <option value="Growth Retainer ($2,900/mo)">Growth Retainer ($2,900/mo)</option>
+                  <option value="Full China GTM & Ads ($4,900/mo)">Full China GTM &amp; Ads ($4,900/mo)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="auditNotes">China / RedNote Goal or Notes (Optional)</label>
+                <textarea id="auditNotes" name="auditNotes" placeholder="e.g. Check if Chinese shoppers already mention us, advise on Blue-V verification, or benchmark top 3 competitors."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Generate Audit Brief</button>
+                <button type="button" class="btn btn-ghost-light" id="resetAuditBtn">Clear Form</button>
+              </div>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Formatted Brief Output & Zero-Backend Dispatch -->
+          <div class="brief-preview-card">
+            <div class="brief-topbar">
+              <span class="brief-topbar-title">Formatted Executive Brief</span>
+              <span class="brief-badge" id="briefStateBadge">Sample Preview</span>
+            </div>
+
+            <div class="brief-body">
+              <pre class="brief-pre" id="briefOutput" aria-live="polite"></pre>
+            </div>
+
+            <div class="brief-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="copyBriefBtn">Copy Brief to Clipboard</button>
+              <a href="#" class="btn btn-ghost-dark btn-sm" id="mailtoBriefBtn">Send via Email App &rarr;</a>
+            </div>
+
+            <p class="brief-note">
+              Static &amp; transparent: this Audit Form runs locally in your browser with no backend trackers, and when you use the AI Assistant above, your chat messages and page data it reads are sent directly to your selected LLM provider. Copy the formatted brief or email <span style="color:#C6A26B;">hello@redbridgestudio.co</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: FAQ -->
+    <section class="section section-ivory-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Frequently Asked Questions</span>
+          <h2>Clear Answers Before <em>Day One</em></h2>
+          <p>Everything Western founders and marketing leads ask before launching on Xiaohongshu.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="redbridge-faq" open>
+            <summary>
+              <span>Do we need a Chinese legal entity (WFOE) or ICP license to launch on RedNote?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              No. Foreign companies can register and verify an official overseas Blue-V enterprise account on RedNote using their home-country business registration (US LLC/C-Corp, UK Ltd, EU, AU, or SG entity). You can also test organic category demand with micro-KOC seeding before investing in any local legal infrastructure.
+            </div>
+          </details>
+
+          <details class="faq-item" name="redbridge-faq">
+            <summary>
+              <span>How do Chinese consumers actually buy our Western DTC product or SaaS?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              We match the checkout path to your stage: (1) international Shopify shipping &amp; overseas Chinese diaspora checkout for rapid validation, (2) RedNote cross-border flagship store or WeChat/private-domain inquiry routing once organic demand is validated, and (3) direct global card or Alipay checkout via Stripe or Creem for AI and SaaS products.
+            </div>
+          </details>
+
+          <details class="faq-item" name="redbridge-faq">
+            <summary>
+              <span>What exactly is inside the free 3-slide RedNote Brand Audit?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Slide 1 maps real Mandarin search demand, existing brand/daigou mentions, and top competitor positioning on RedNote. Slide 2 compares literal English-to-Chinese copy against two ready-to-publish native RedNote hooks tailored to your product. Slide 3 outlines a realistic 30-day Blue-V, content, and KOC roadmap with clear KPI expectations.
+            </div>
+          </details>
+
+          <details class="faq-item" name="redbridge-faq">
+            <summary>
+              <span>How much time will this require from our internal team each week?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Expect ~45 minutes in Week 1 to share your brand assets, product differentiators, and compliance guardrails. After kickoff, our Hong Kong / Shanghai team handles scripting, native visual localization, KOC coordination, and daily Mandarin replies — requiring under 15 minutes every two weeks for your approval and English ROI review.
+            </div>
+          </details>
+
+          <details class="faq-item" name="redbridge-faq">
+            <summary>
+              <span>How do USD billing, contracts, and global payments work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              All tiers are billed transparently in USD with clean commercial invoices and a concise one-page Scope of Work. We accept global cards and automated subscriptions via Creem, low-fee USD/EUR transfers via Wise, international SWIFT/ACH Wire, and standard corporate invoices. Monthly retainers are month-to-month after the initial 30 days.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12.5V9.2C2 5.9 4.7 3.2 8 3.2C11.3 3.2 14 5.9 14 9.2V12.5" stroke="#D9383A" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M4.8 12.5V9.5C4.8 7.7 6.2 6.3 8 6.3C9.8 6.3 11.2 7.7 11.2 9.5V12.5" stroke="#C6A26B" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="1.5" y1="12.5" x2="14.5" y2="12.5" stroke="#F5F2EB" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>RedBridge Studio</span>
+          </a>
+          <p>
+            China &amp; RedNote (Xiaohongshu) Go-To-Market for Global Brands &amp; AI Startups. Hong Kong / Shanghai bilingual team with insider platform DNA and AI-accelerated native execution.
+          </p>
+          <div class="footer-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="studio-availability">Accepting 2 new boutique partners this month</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="payment-block-label">Global USD Billing &amp; Settlement</div>
+          <div class="payment-badges" aria-label="Supported global payment methods">
+            <span class="pay-badge"><span>&bull;</span> Creem</span>
+            <span class="pay-badge"><span>&bull;</span> Wise</span>
+            <span class="pay-badge"><span>&bull;</span> Wire (SWIFT / ACH)</span>
+            <span class="pay-badge"><span>&bull;</span> Corporate Invoice</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 RedBridge Studio. Hong Kong &middot; Shanghai. Open Agentic Web MVP 0.3 Conformant.</span>
+        <div class="footer-links">
+          <a href="#assistant">AI Agent</a>
+          <a href="#audit-studio">3-Slide Preview</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./pulse/index.html">RedNote Pulse</a>
+          <a href="./ai-stack/index.html">AI Stack</a>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="mailto:hello@redbridgestudio.co">hello@redbridgestudio.co</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "brand": "RedBridge Studio GTM Assistant",
+  "networks": [
+    {
+      "name": "redbridge_gtm_network",
+      "front_man": "redbridge_concierge",
+      "hocon": "./redbridge_gtm_network.network.json",
+      "description": "Explore RedNote (Xiaohongshu) cross-border GTM tiers, preview a live 3-slide Mandarin brand audit, model KOC ROI, inspect sample audit PDFs, or finalize your 48-hour audit brief.",
+      "tags": [
+        "agentified-website",
+        "cross-border-gtm",
+        "rednote-xiaohongshu",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "What RedBridge Studio tiers do you offer, and do we need a Chinese WFOE to verify a Blue-V account on RedNote?",
+        "Show me your live sample 3-slide RedNote audit PDFs for Zooki, Native Pet, and Wanaka Studio.",
+        "Generate a live 3-slide RedNote audit preview on the page for a UK liposomal collagen brand in Wellness & Health.",
+        "Estimate RedNote ROI and KOC seeding volume for an AI / SaaS startup targeting 240 monthly leads at $220 annual value.",
+        "Submit a free 3-slide audit request for NordCraft (https://nordcraft.example, founder@nordcraft.example) in Beauty & Skincare for the Pilot Audit & Launch Kit.",
+        "Can you file our Chinese ICP license, guarantee 1 million viral views, or process my credit card payment here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; public catalog and sample audit reads are shared via the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "redbridge_gtm_network",
+    "front_man": "redbridge_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#B8292B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "redbridge_gtm_network",
+        "front_man": "redbridge_concierge",
+        "aliases": [
+          "redbridge_gtm_network",
+          "redbridge_concierge"
+        ],
+        "url": "redbridge_gtm_network"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_catalog",
+      "list_sample_audits",
+      "generate_rednote_audit",
+      "calculate_gtm_roi",
+      "select_pilot_package",
+      "submit_audit_request"
+    ]
+  }
+}

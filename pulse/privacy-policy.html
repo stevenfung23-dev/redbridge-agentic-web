@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — RedNote Pulse</title>
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #191D21;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F4F5F6;
+      --muted: #A1A8B0;
+      --accent: #E5484D;
+      --emerald: #30A46C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(229, 72, 77, 0.14);
+      border: 1px solid rgba(229, 72, 77, 0.36);
+      color: #FF8E91;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .summary-box {
+      background: rgba(48, 164, 108, 0.10);
+      border: 1px solid rgba(48, 164, 108, 0.34);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .summary-box strong {
+      color: #7CE0AE;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text); }
+    a {
+      color: #FF8E91;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="eyebrow">Privacy Policy</span>
+      <h1>RedNote Pulse — Market Research &amp; Brief Exporter</h1>
+      <p class="meta">Effective Date &amp; Last Updated: December 25, 2026</p>
+    </header>
+
+    <div class="summary-box">
+      <strong>Local-First Privacy Commitment:</strong> RedNote Pulse runs locally in your Chrome browser.
+      We do not operate tracking servers, collect analytics, log your browsing history, or sell user data.
+      All scanned posts, saved Watchlists, license keys, and optional AI API keys remain on your device.
+    </div>
+
+    <section>
+      <h2>1. Data Handled by the Extension</h2>
+      <p>RedNote Pulse handles only the minimum information required for its user-initiated market research features:</p>
+      <ul>
+        <li><strong>Visible Post Metadata (On-Demand Only):</strong> When you click <em>Scan Current Tab</em> on a supported Xiaohongshu (<code>xiaohongshu.com</code>) or Douyin (<code>douyin.com</code>) page, the extension reads visible post titles, creator handles, like/comment/save counts, hashtags, and post links from that active page.</li>
+        <li><strong>Saved Watchlist, Last Scan &amp; Agent Mission Snapshot:</strong> Posts you explicitly bookmark to your Watchlist, your most recent scan results, and your last completed Autonomous Agent research brief so they remain available when you reopen the side panel.</li>
+        <li><strong>Active Tab Domain Check:</strong> The extension checks the active tab's URL in memory solely to display whether the tab is on a supported domain before scanning. Browsing history is never recorded or transmitted.</li>
+        <li><strong>Optional Settings:</strong> If you choose to enter a Pro license key or your own third-party AI API key (Google Gemini or an OpenAI-compatible provider), those settings are saved locally on your device.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. How Data Is Stored</h2>
+      <p>
+        All extension data is stored strictly inside your browser's local extension storage
+        (<code>chrome.storage.local</code>). RedNote Pulse does <strong>not</strong> use cloud sync storage,
+        does <strong>not</strong> upload your Watchlist or scans to RedNote Pulse servers, and does
+        <strong>not</strong> set tracking cookies.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. How Data Is Used</h2>
+      <ul>
+        <li><strong>Engagement Scoring &amp; Filtering:</strong> Computes median likes, Breakout/Rising/Baseline tiers, and recurring hashtag clusters locally inside the side panel.</li>
+        <li><strong>CSV, Markdown, HTML Pitch Deck &amp; JSON Trace Export:</strong> Generates UTF-8 CSV downloads, Markdown executive briefs, standalone 3-slide visual HTML pitch decks, and JSON agent traces completely offline on your device.</li>
+        <li><strong>Optional AI Hook Deconstructor:</strong> Translates selected Chinese titles and extracts marketing hooks using either Chrome's on-device built-in AI (when available on your device) or your own configured AI API key.</li>
+        <li><strong>Pro Plan Unlock:</strong> Stores your license key locally to unlock unlimited scans and Watchlist capacity.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Optional Third-Party Services</h2>
+      <p>By default, RedNote Pulse makes <strong>zero external network requests</strong>. External requests occur only when you explicitly take one of these two optional actions:</p>
+      <ul>
+        <li><strong>User-Configured AI Providers:</strong> If you enter your own API key and click <em>Deconstruct Selected Notes in English</em>, only the post titles, engagement numbers, and hashtags you selected are sent directly from your browser to your chosen provider:
+          <ul>
+            <li>Google Gemini API — governed by the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google Gemini API Terms &amp; Privacy Policy</a>.</li>
+            <li>OpenAI (or your custom OpenAI-compatible endpoint) — governed by <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">OpenAI's Privacy Policy</a> or the policy of your custom endpoint.</li>
+          </ul>
+        </li>
+        <li><strong>Optional Pro Subscription Checkout (Creem.io):</strong> Clicking <em>Upgrade to Pro</em> opens an external checkout page operated by Creem.io (Merchant of Record) in a standard browser tab. RedNote Pulse never collects, processes, or sees your credit card or billing details. Checkout is governed by <a href="https://www.creem.io/privacy" target="_blank" rel="noopener noreferrer">Creem's Privacy Policy</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Data Sharing &amp; Chrome Web Store Limited Use</h2>
+      <p>
+        RedNote Pulse does <strong>not</strong> sell, rent, or transfer user data to third parties, data brokers,
+        or advertising networks. Our handling of information received from Chrome extension APIs adheres strictly
+        to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Data Retention &amp; Your Controls</h2>
+      <p>You have full control over all data stored by the extension at all times:</p>
+      <ul>
+        <li><strong>Export:</strong> Download your scanned or Watchlist notes anytime via <em>Export CSV</em> or <em>Copy English Executive Brief</em>.</li>
+        <li><strong>Delete Specific Items:</strong> Remove individual Watchlist items, clear your Watchlist, or clear your saved API key from the side panel.</li>
+        <li><strong>Complete Wipe:</strong> Open the <em>Pro</em> tab and click <em>Clear All Local Extension Data</em> to erase all locally stored scans, Watchlist items, API keys, and license keys immediately.</li>
+        <li><strong>Uninstall:</strong> Uninstalling the extension from <code>chrome://extensions</code> permanently removes all local extension storage.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        If our data practices ever change—for example, if optional cloud sync is introduced in a future version—we
+        will update this page, revise the Effective Date above, and update our Chrome Web Store privacy disclosures
+        before releasing the update.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Contact</h2>
+      <p>
+        If you have questions or privacy requests regarding RedNote Pulse, please email
+        <a href="mailto:stevenfung23@gmail.com">stevenfung23@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 RedNote Pulse. Not affiliated with Xiaohongshu (RedNote) or Douyin.
+    </footer>
+  </main>
+</body>
+</html>
